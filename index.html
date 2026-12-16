@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crypto Earn Hub — Free Crypto Tools, Calculator & Price Tracker</title>
+<meta name="description" content="Free crypto profit, staking and DCA calculators, live price tracker, portfolio and price alerts. Educational tools only — not financial advice, income is never guaranteed.">
+<meta name="theme-color" content="#0b1220">
+<meta name="google-adsense-account" content="ca-pub-9495063386887262">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9495063386887262" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">₿</span><div><strong>Crypto Earn Hub</strong><small>Free tools • No signup • Educational only</small></div></div>
+  <button id="installBtn" class="btn ghost" hidden>Install App</button>
+</header>
+
+<div class="warn">⚠️ Income guaranteed নয়। এটা calculator/tracker tool — financial advice নয়। নিজের দেশের আইন মেনে চলুন, seed phrase কাউকে দেবেন না।</div>
+
+<nav class="tabs" role="tablist">
+  <button data-tab="prices" class="active">Prices</button>
+  <button data-tab="calc">Calculators</button>
+  <button data-tab="portfolio">Portfolio</button>
+  <button data-tab="earn">Earn Path</button>
+  <button data-tab="admin">Admin</button>
+</nav>
+
+<main>
+<section id="tab-prices" class="panel active">
+  <div class="row"><h2>Live Prices</h2><button id="refreshBtn" class="btn">Refresh</button></div>
+  <p class="muted" id="priceStatus">Loading…</p>
+  <div id="priceGrid" class="grid"></div>
+  <p class="muted small">Price data: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> (attribution). Free keyless API — rate limit থাকলে cached/demo price দেখাবে।</p>
+  <h3>Price Alert (this device)</h3>
+  <div class="card form">
+    <label>Coin <select id="alertCoin"></select></label>
+    <label>Target USD <input id="alertPrice" type="number" min="0" step="any" placeholder="100000"></label>
+    <label>When <select id="alertDir"><option value="above">Above</option><option value="below">Below</option></select></label>
+    <button id="alertBtn" class="btn">Set Alert</button>
+    <ul id="alertList" class="list"></ul>
+  </div>
+</section>
+
+<section id="tab-calc" class="panel">
+  <h2>Calculators</h2>
+  <div class="card form">
+    <h3>Profit / Loss</h3>
+    <label>Buy price $ <input id="pBuy" type="number" min="0" step="any" value="100"></label>
+    <label>Sell price $ <input id="pSell" type="number" min="0" step="any" value="120"></label>
+    <label>Amount (coins) <input id="pAmt" type="number" min="0" step="any" value="1"></label>
+    <label>Fee % <input id="pFee" type="number" min="0" step="any" value="0.1"></label>
+    <button class="btn" id="profitBtn">Calculate</button>
+    <p class="result" id="profitOut"></p>
+  </div>
+  <div class="card form">
+    <h3>Staking Reward Estimate</h3>
+    <label>Staked amount $ <input id="sAmt" type="number" min="0" step="any" value="1000"></label>
+    <label>APY % <input id="sApy" type="number" min="0" step="any" value="5"></label>
+    <label>Days <input id="sDays" type="number" min="0" step="1" value="365"></label>
+    <button class="btn" id="stakeBtn">Calculate</button>
+    <p class="result" id="stakeOut"></p>
+    <p class="muted small">APY বদলায়, token price পড়লে reward-এর মূল্যও পড়ে।</p>
+  </div>
+  <div class="card form">
+    <h3>DCA Planner</h3>
+    <label>Per buy $ <input id="dAmt" type="number" min="0" step="any" value="50"></label>
+    <label>Buys <input id="dCount" type="number" min="1" step="1" value="12"></label>
+    <label>Assumed avg price $ <input id="dPrice" type="number" min="0" step="any" value="50000"></label>
+    <button class="btn" id="dcaBtn">Calculate</button>
+    <p class="result" id="dcaOut"></p>
+  </div>
+  <div class="card form">
+    <h3>Converter</h3>
+    <label>Coin <select id="convCoin"></select></label>
+    <label>Coins <input id="convAmt" type="number" min="0" step="any" value="0.01"></label>
+    <button class="btn" id="convBtn">Convert</button>
+    <p class="result" id="convOut"></p>
+  </div>
+</section>
+
+<section id="tab-portfolio" class="panel">
+  <h2>My Portfolio (local only)</h2>
+  <div class="card form">
+    <label>Coin <select id="pfCoin"></select></label>
+    <label>Amount <input id="pfAmt" type="number" min="0" step="any" placeholder="0.05"></label>
+    <label>Buy price $ <input id="pfBuy" type="number" min="0" step="any" placeholder="60000"></label>
+    <button class="btn" id="pfAdd">Add</button>
+  </div>
+  <p class="result" id="pfTotal"></p>
+  <ul id="pfList" class="list"></ul>
+</section>
+
+<section id="tab-earn" class="panel">
+  <h2>Free Income Path (honest)</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>Traffic আনুন:</b> calculator/tool page Google search + Facebook/Telegram-এ share করুন।</li>
+      <li><b>AdSense:</b> site approve হলে visitor থেকে ad income (traffic ছাড়া income হবে না)।</li>
+      <li><b>Affiliate:</b> Admin tab-এ নিজের referral link বসান — নিচে button দেখাবে।</li>
+      <li><b>Content:</b> প্রতিদিন ১টা সহজ Bengali crypto guide post করুন।</li>
+      <li><b>Testnet/Airdrop task:</b> শুধু official site, কখনো seed phrase/টাকা পাঠাবেন না — reward guaranteed নয়।</li>
+    </ol>
+    <div id="affiliateBox"></div>
+  </div>
+  <div class="card">
+    <h3>Daily Task Checklist</h3>
+    <div id="taskBox"></div>
+  </div>
+</section>
+
+<section id="tab-admin" class="panel">
+  <h2>Admin (this device)</h2>
+  <div class="card form">
+    <label>Affiliate name <input id="affName" placeholder="e.g. Binance / Trust Wallet"></label>
+    <label>Affiliate link (https) <input id="affUrl" placeholder="https://…"></label>
+    <button class="btn" id="affSave">Save Affiliate Link</button>
+    <button class="btn ghost" id="affClear">Clear</button>
+    <p class="muted small">Link এই device-এর browser-এ save হয়। সবার জন্য live করতে repo-র config.json-এ বসিয়ে push করুন।</p>
+  </div>
+  <div class="card">
+    <h3>Monetization checklist</h3>
+    <ul class="list">
+      <li>☐ Render/GitHub Pages-এ deploy</li>
+      <li>☐ AdSense-এ এই site add + review request</li>
+      <li>☐ ads.txt live আছে কিনা check</li>
+      <li>☐ Affiliate program-এ join + link config.json-এ</li>
+      <li>☐ Trust Wallet dApp listing-এর জন্য wallet-connect যোগ (পরের ধাপ)</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>Crypto Earn Hub • Educational tools only • Not financial advice • Prices by CoinGecko • <a href="privacy.html">Privacy Policy</a></footer>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
